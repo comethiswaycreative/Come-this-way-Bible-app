@@ -279,6 +279,38 @@ input.date-native{position:fixed !important;left:-9999px !important;top:0 !impor
 .lock-actions .go,.lock-actions button,.lock-actions a{text-align:center;text-decoration:none;border-radius:14px;padding:12px 14px;font-weight:700;font-size:17px}
 .lock-actions .buy{background:var(--leaf-deep);color:var(--paper);border:0}
 .lock-actions .quiet{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:15px;padding:6px}
+
+/* welcome banner: watercolour family, cream left side holds the heading */
+.welcome-hero{position:relative;border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1.5px var(--line)}
+.welcome-hero-img{display:block;width:100%;height:auto;border-radius:24px}
+.welcome-copy{display:flex;flex-direction:column;gap:8px;text-align:left}
+.welcome-copy h1{font-size:clamp(30px,4.6vw,44px)}
+.welcome-copy .tagline{margin:0;font-size:17px;line-height:1.35}
+@media (min-width:720px){
+  .welcome-copy{position:absolute;left:0;top:0;bottom:0;width:44%;justify-content:center;padding:8px 16px 48px 20px}
+  .welcome-copy,.welcome-copy .byline a{color:#1E2A4A}
+  .welcome-copy .tagline,.welcome-copy .byline{color:#4a4538}
+  .welcome-copy .tagline{font-size:15.5px}
+  .welcome-copy .byline{font-size:14px;line-height:1.3}
+}
+@media (max-width:719px){
+  .welcome-hero{display:flex;flex-direction:column;background:var(--card)}
+  .welcome-hero-img{border-radius:24px 24px 0 0}
+  .welcome-copy{padding:16px 18px 18px}
+  .welcome-copy .tagline{color:var(--muted)}
+}
+/* optional lesson pictures — lessons without an image keep the emoji */
+.tile-cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block;background:color-mix(in srgb,var(--rose) 45%,var(--paper))}
+.wk-cover{width:48px;height:36px;object-fit:cover;border-radius:8px;display:block;background:color-mix(in srgb,var(--rose) 45%,var(--paper))}
+.wk:has(.wk-cover){grid-template-columns:78px 52px 1fr auto}
+.today-cover{width:120px;height:90px;object-fit:cover;border-radius:18px;display:block;background:color-mix(in srgb,var(--rose) 45%,var(--paper))}
+.lesson-cover{width:min(100%,520px);border-radius:22px;display:block;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
+.story-illu{width:100%;border-radius:22px;display:block;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
+.activity-illu{width:100%;border-radius:22px;display:block;margin:0 0 16px;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
+.sl-cover{width:min(86vw,820px);max-height:58vh;object-fit:contain;border-radius:28px;background:var(--card)}
+.sl-pic{display:flex;justify-content:center}
+@media (max-width:600px){.wk:has(.wk-cover){grid-template-columns:62px 48px 1fr}}
+@media (max-width:420px){.today-cover{width:100%;height:auto;max-height:180px;aspect-ratio:16/9}}
 </style>
 
 </head>
@@ -5610,6 +5642,58 @@ function parse(id,base){
 }
 const AF=parse('data');
 const DATA={af:AF,en:parse('data-en',AF),zh:parse('data-zh',AF),ja:parse('data-ja',AF)};
+
+const LESSON_MEDIA={
+  2:{
+    cover:{src:'images/adam-en-eva-title.webp',alt:{
+      af:'Titelprent: Storie 2, Adam en Eva in die tuin.',
+      en:'Title card: Story 2, Adam and Eve in the garden.',
+      zh:'標題圖：第 2 個故事，亞當和夏娃在園子裡。',
+      ja:'タイトル絵：お話2、エデンの園のアダムとエバ。'}},
+    story:{src:'images/adam-en-eva-garden.webp',alt:{
+      af:'Eva in die tuin tussen die bome.',
+      en:'Eve in the garden among the trees.',
+      zh:'夏娃在園子裡的樹叢中。',
+      ja:'木々のあいだの園にいるエバ。'}},
+    activity:{src:'images/kom-ons-doen-saam-boys.webp',alt:{
+      af:"Twee seuns in 'n tuin, gereed om saam te doen.",
+      en:'Two boys in a garden, ready to join in.',
+      zh:'兩個男孩在花園裡，準備一起做活動。',
+      ja:'庭にいる二人の男の子。いっしょにやってみよう。'}}
+  }
+};
+const WELCOME_IMG={src:'images/welcome-family.webp',alt:{
+  af:"'n Ma lees 'n Bybelstorie vir haar twee seuns op die bank.",
+  en:'A mom reading a Bible story with her two sons on the couch.',
+  zh:'媽媽和兩個兒子坐在沙發上，一起讀聖經故事。',
+  ja:'お母さんがソファで二人の息子に聖書のお話を読んでいる。'}};
+Object.keys(DATA).forEach(code=>{DATA[code].forEach((L,i)=>{if(LESSON_MEDIA[i+1]) L.image=LESSON_MEDIA[i+1]})});
+function imgAlt(item){return (item&&item.alt&&(item.alt[lang]||item.alt.en))||''}
+function mediaImg(item,cls,lazy){
+  if(!item||!item.src) return '';
+  const alt=esc(imgAlt(item)).replace(/"/g,'&quot;');
+  return `<img class="${cls}" src="${item.src}" alt="${alt}"${lazy?' loading="lazy"':''}>`;
+}
+function lessonMark(L,where){
+  const cover=L&&L.image&&L.image.cover;
+  if(!cover){
+    if(where==='blob'||where==='today') return `<div class="blob" aria-hidden="true">${L.e}</div>`;
+    return `<span class="em" aria-hidden="true">${L.e}</span>`;
+  }
+  const cls=where==='tile'?'tile-cover':where==='week'?'wk-cover':where==='today'?'today-cover':'lesson-cover';
+  return mediaImg(cover,cls,true);
+}
+function welcomeHero(intro){
+  const alt=esc(imgAlt(WELCOME_IMG)).replace(/"/g,'&quot;');
+  return `<header class="welcome-hero">
+    <img class="welcome-hero-img" src="${WELCOME_IMG.src}" alt="${alt}">
+    <div class="welcome-copy">
+      <h1><span class="brush">${S.name}</span></h1>
+      <p class="tagline">${intro}</p>
+      ${byline()}
+    </div>
+  </header>`;
+}
 const STR={
   af:{name:'Ons Bybeltyd',tag:"Elke dag 'n Bybelstorie, 'n vers om te onthou, iets om saam te doen en 'n gebed.",
     today:n=>`Vandag · Storie ${n}`,todayAria:'Vandag se storie',go:'Kom ons lees!',congrats:'Baie geluk!',
@@ -5724,7 +5808,7 @@ function home(){
   if(n){const L=LESSONS[n-1];
     const lk=lessonLocked(n)?` <span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:'';
     today=`<section class="today" aria-label="${S.todayAria}">
-      <div class="blob" aria-hidden="true">${L.e}</div>
+      ${lessonMark(L,'today')}
       <div><div class="lbl">${S.today(n)}${lk}</div><h2>${esc(L.n)}</h2><div class="ref">${esc(L.r)}</div></div>
       <button class="go" data-go="${n}">${S.go}</button></section>`;
   } else {
@@ -5733,7 +5817,7 @@ function home(){
       <button class="go" data-go="1">${S.again}</button></section>`;
   }
   app.innerHTML=`${bar()}
-  <header class="hello"><h1><span class="brush">${S.name}</span></h1><p>${S.tag}</p>${byline()}</header>
+  ${welcomeHero(S.tag)}
   <div class="hi"><img src="${IMG.pair}" alt="MD & CJ"><p>${HI[lang].hi}</p></div>
   ${mode?'':chooser()}
   ${today}
@@ -5747,7 +5831,7 @@ function home(){
 function listHTML(n){
   const sec=(t,label)=>`<section class="section"><h2>${label}</h2><div class="grid">${
     LESSONS.map((L,i)=>L.t!==t?'':`<button type="button" class="tile${done.has(i+1)?' done':''}${n===i+1?' next':''}${lessonLocked(i+1)?' locked':''}" data-go="${i+1}">
-      <span class="em" aria-hidden="true">${L.e}</span><span class="n">${S.tile(i+1)}</span><span class="t">${esc(L.n)}</span>${lessonLocked(i+1)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</button>`).join('')
+      ${lessonMark(L,'tile')}<span class="n">${S.tile(i+1)}</span><span class="t">${esc(L.n)}</span>${lessonLocked(i+1)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</button>`).join('')
   }</div></section>`;
   return sec('O',S.OT)+sec('N',S.NT);
 }
@@ -5758,7 +5842,7 @@ function lesson(i){
   const C=CRAFT[lang][i-1]||[];
   const isDone=done.has(i);
   app.innerHTML=`${bar({href:'#tuis',label:S.all})}
-  <header class="head"><div class="blob" aria-hidden="true">${L.e}</div>
+  <header class="head">${lessonMark(L,'head')}
     <span class="num">${S.num(i,TOTAL,L.t==='O'?S.OT:S.NT)}</span>
     <h1><span class="brush">${esc(L.n)}</span></h1></header>
   ${storyBody(i)}
@@ -5910,7 +5994,7 @@ function weekRow(x){
   const k=K();
   if(x.review) return `<a class="wk rv" href="#herhaling-${x.term+1}"><span class="wn">${k.week(x.w+1)}</span><span class="em" aria-hidden="true">🎉</span><span class="wt">${k.review}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
   const L=LESSONS[x.id-1];
-  return `<a class="wk" href="#les-${x.id}"><span class="wn">${k.week(x.w+1)}</span><span class="em" aria-hidden="true">${L.e}</span><span class="wt">${esc(L.n)}${lockBadge(x.id)}${x.easter?` <i class="tag">${k.easter}</i>`:''}${x.xmas?` <i class="tag">${k.christmas}</i>`:''}${ART.has(x.id)?' <i class="tag t2">✂</i>':''}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
+  return `<a class="wk" href="#les-${x.id}"><span class="wn">${k.week(x.w+1)}</span>${lessonMark(L,'week')}<span class="wt">${esc(L.n)}${lockBadge(x.id)}${x.easter?` <i class="tag">${k.easter}</i>`:''}${x.xmas?` <i class="tag">${k.christmas}</i>`:''}${ART.has(x.id)?' <i class="tag t2">✂</i>':''}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
 }
 function classHome(){
   const k=K(),weeks=yearPlan(),cw=currentWeek(weeks);
@@ -5930,7 +6014,7 @@ function classHome(){
   </section>
   ${workbookSection()}
   ${[0,1,2,3].map(t=>`<section class="section term"><h2><small>${k.term(t+1)}</small>${k.terms[t]}</h2><div class="weeks">${weeks.filter(x=>x.term===t).map(weekRow).join('')}</div></section>`).join('')}
-  <section class="section term"><h2><small>${k.bonus}</small>${k.bonus}</h2><p class="hint">${k.bonusD}</p><div class="weeks">${BONUS.map(id=>`<a class="wk" href="#les-${id}"><span class="wn">+</span><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="wt">${esc(LESSONS[id-1].n)}${lockBadge(id)}</span></a>`).join('')}</div></section>
+  <section class="section term"><h2><small>${k.bonus}</small>${k.bonus}</h2><p class="hint">${k.bonusD}</p><div class="weeks">${BONUS.map(id=>`<a class="wk" href="#les-${id}"><span class="wn">+</span>${lessonMark(LESSONS[id-1],'week')}<span class="wt">${esc(LESSONS[id-1].n)}${lockBadge(id)}</span></a>`).join('')}</div></section>
   ${siteFooter()}`;
 }
 function reviewIds(t){return yearPlan().filter(x=>x.term===t-1&&!x.review).map(x=>x.id)}
@@ -5942,7 +6026,7 @@ function reviewPage(t){
   ${levelSwitch()}
   <button class="go big-present" data-present="r${t}">▶ ${k.present}</button>
   <section class="tcard"><h2>${k.reviewDo}</h2><ol class="plan">${k.reviewActs.map(a=>`<li><span>${a}</span></li>`).join('')}</ol></section>
-  <section class="section"><div class="grid">${ids.map(id=>`<a class="tile${lessonLocked(id)?' locked':''}" href="#les-${id}"><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="t">${esc(LESSONS[id-1].n)}</span>${lessonLocked(id)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</a>`).join('')}</div></section>
+  <section class="section"><div class="grid">${ids.map(id=>`<a class="tile${lessonLocked(id)?' locked':''}" href="#les-${id}">${lessonMark(LESSONS[id-1],'tile')}<span class="t">${esc(LESSONS[id-1].n)}</span>${lessonLocked(id)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</a>`).join('')}</div></section>
   ${siteFooter()}`;
 }
 
@@ -6004,10 +6088,11 @@ function storyBody(i,lv){
   return `<div class="guide md"><img class="ava" src="${IMG.cj}" alt="" data-who="md"><div class="bubble"><b>MD</b>${esc(G[0])}</div></div>
   <div class="story">${SL.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
   ${SL.more.length?`<div class="more"><b>${MORELBL[lang]}</b>${SL.more.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
+  ${(L.image&&L.image.story)?mediaImg(L.image.story,'story-illu',true):''}
   <p class="source">${esc(S.from(L.r))}</p>
   <div class="guide cj"><img class="ava" src="${IMG.md}" alt="" data-who="cj"><div class="bubble"><b>${HI[lang].ask}</b>${esc(lv==='a'?(CLASSQ[lang][i-1]||['',''])[0]:G[1])}</div></div>
   <section class="verse" aria-label="${S.verse}"><span class="lbl">${S.verse}</span><q>${esc(L.v.text)}</q><cite>${esc(L.v.ref)}</cite></section>
-  <section class="do"><div class="do-head"><img src="${IMG.up}" alt=""><h2>${S.doit}</h2></div><div class="do-list">${
+  <section class="do">${(L.image&&L.image.activity)?mediaImg(L.image.activity,'activity-illu',true):''}<div class="do-head">${(L.image&&L.image.activity)?'':`<img src="${IMG.up}" alt="">`}<h2>${S.doit}</h2></div><div class="do-list">${
     L.d.map((a,j)=>`<button class="act" aria-pressed="false" id="act-${i}-${j}"><span class="brush green">${esc(a.title)}</span><span class="txt">${esc(a.text)}</span><span class="tick" aria-hidden="true">✓</span></button>`).join('')
   }</div></section>
   <section class="pray"><img src="${IMG.pray}" alt="MD & CJ"><div><h2>${S.pray}</h2><p>${esc(L.p)}<br>${S.amen}</p></div></section>
@@ -6024,7 +6109,7 @@ function teacherPage(i){
   const prevW=pos>0?weeks[pos-1]:null,nextW=pos>=0&&pos<51?weeks[pos+1]:null;
   const href=x=>x?(x.review?`#herhaling-${x.term+1}`:`#les-${x.id}`):'';
   app.innerHTML=`${bar({href:'#klas',label:k.yearBack})}
-  <header class="head"><div class="blob" aria-hidden="true">${L.e}</div>
+  <header class="head">${lessonMark(L,'head')}
     <span class="num">${wk?k.week(wk.w+1)+(wk.date!==null?' · '+fmtDate(wk.date):'')+' · '+k.terms[wk.term]:k.bonus} · ${esc(L.r)}</span>
     <h1><span class="brush">${esc(L.n)}</span></h1></header>
   ${levelSwitch()}
@@ -6053,31 +6138,39 @@ function slidesFor(key){
     sl.push(`<div class="sl-title"><div class="sl-emoji">🎉</div><h1>${k.review}</h1><p>${k.terms[t-1]}</p><img class="sl-pair" src="${IMG.pair}" alt=""></div>`);
     ids.forEach(id=>{const L=LESSONS[id-1],Q=CLASSQ[lang][id-1]||['',''],G=GUIDE[lang][id-1]||['',''];
       const doIt=level==='a'?`<p class="sl-q">${esc(L.d[0].title)}! ${esc(L.d[0].text)}</p>`:`<p class="sl-q">${esc(level==='c'?G[1]:Q[0])}</p>`;
-      sl.push(`<div class="sl-title"><p class="sl-kick">${k.remember}</p><div class="sl-emoji">${L.e}</div><h1>${esc(L.n)}</h1>${doIt}</div>`)});
+      const mark=(L.image&&L.image.cover)?mediaImg(L.image.cover,'sl-cover',true):`<div class="sl-emoji">${L.e}</div>`;
+      sl.push(`<div class="sl-title"><p class="sl-kick">${k.remember}</p>${mark}<h1>${esc(L.n)}</h1>${doIt}</div>`)});
     sl.push(end);return sl;
   }
   const i=+key,L=LESSONS[i-1],G=GUIDE[lang][i-1]||['',''],Q=CLASSQ[lang][i-1]||['',''],C=CRAFT[lang][i-1]||[],E=(EASY[lang][i-1]||[''])[0];
-  const title=`<div class="sl-title"><div class="sl-emoji">${L.e}</div><h1>${esc(L.n)}</h1><p>${esc(L.r)}</p><img class="sl-pair" src="${IMG.pair}" alt=""></div>`;
+  const mark=(L.image&&L.image.cover)?mediaImg(L.image.cover,'sl-cover',true):`<div class="sl-emoji">${L.e}</div>`;
+  const title=`<div class="sl-title">${mark}<h1>${esc(L.n)}</h1><p>${esc(L.r)}</p><img class="sl-pair" src="${IMG.pair}" alt=""></div>`;
+  const storyPic=(L.image&&L.image.story)?`<div class="sl-pic">${mediaImg(L.image.story,'sl-cover',true)}</div>`:'';
+  const actSrc=(L.image&&L.image.activity)?L.image.activity.src:IMG.up;
+  const actAlt=(L.image&&L.image.activity)?esc(imgAlt(L.image.activity)).replace(/"/g,'&quot;'):'';
   const md=`<div class="sl-guide"><img src="${IMG.cj}" alt=""><div class="sl-bubble"><b>MD</b>${esc(G[0])}</div></div>`;
   const story=j=>`<div class="sl-story">${L.s.slice(j,j+2).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
   const SL=storyLines(i,level);
   const ask=q=>`<div class="sl-guide"><img src="${IMG.md}" alt=""><div class="sl-bubble"><b>${HI[lang].ask}</b>${esc(q)}</div></div>`;
   const verse=`<div class="sl-verse"><p class="sl-kick">${S.verse}</p><q>${esc(L.v.text)}</q><cite>${esc(L.v.ref)}</cite></div>`;
-  const move=a=>`<div class="sl-do"><img src="${IMG.up}" alt=""><div><p class="sl-kick">${S.doit}</p><h1>${esc(a.title)}</h1><p>${esc(a.text)}</p></div></div>`;
+  const move=a=>`<div class="sl-do"><img src="${actSrc}" alt="${actAlt}" loading="lazy"><div><p class="sl-kick">${S.doit}</p><h1>${esc(a.title)}</h1><p>${esc(a.text)}</p></div></div>`;
   const pray=`<div class="sl-do"><img src="${IMG.pray}" alt=""><div><p class="sl-kick">${S.pray}</p><p class="sl-pray">${esc(L.p)}<br>${S.amen}</p></div></div>`;
   const CC=craftFor(i,level);const craft=`<div class="sl-craft"><p class="sl-kick">${S.craft}</p><h1>${esc(CC[0]||'')}</h1><ol>${CC.slice(2).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`;
   if(level==='a'){
     // shorter and interactive: every story part is followed by an action
     sl.push(title,md);
     SL.lines.forEach((x,j)=>{sl.push(`<div class="sl-story sl-big"><p>${esc(x)}</p></div>`);if(L.d[j]) sl.push(move(L.d[j]))});
+    if(storyPic) sl.push(storyPic);
     sl.push(ask(Q[0]),verse,pray);
     {const X=craftFor(i,'a');sl.push(`<div class="sl-craft"><p class="sl-kick">${lv.easy}</p><h1>${esc(ART.has(i)?X[0]:X[2])}</h1>${ART.has(i)?`<ol>${X.slice(2).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</div>`)}
   } else if(level==='b'){
     sl.push(title,md);for(let j=0;j<L.s.length;j+=2) sl.push(story(j));
+    if(storyPic) sl.push(storyPic);
     sl.push(ask(Q[0]),ask(G[1]),verse);L.d.forEach(a=>sl.push(move(a)));sl.push(pray);if(C.length>1) sl.push(craft);
   } else {
     sl.push(title,`<div class="sl-title"><p class="sl-kick">${lv.find}</p><div class="sl-emoji">📖</div><p class="sl-q">${esc(lv.findT(L.r))}</p></div>`,md);
     for(let j=0;j<L.s.length;j+=2) sl.push(story(j));
+    if(storyPic) sl.push(storyPic);
     if(SL.more.length) sl.push(`<div class="sl-story sl-more"><p class="sl-kick">${MORELBL[lang]}</p>${SL.more.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`);
     sl.push(ask(G[1]),ask(Q[0]),verse,`<div class="sl-title"><p class="sl-kick">${S.verse}</p><div class="sl-emoji">🗣️</div><p class="sl-q">${esc(k.verseGame)}</p></div>`);
     L.d.forEach(a=>sl.push(move(a)));sl.push(pray);if(C.length>1) sl.push(craft);
