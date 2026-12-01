@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Ons Bybeltyd</title>
+<script>
+/* ============================================================
+   Come This Way Creative — links visitors can follow.
+   Leave youtube or email as "" to hide that link.
+   ============================================================ */
+const BRAND = {
+  name: "Come This Way Creative",
+  shop: "https://payhip.com/comethiswaycreative",
+  youtube: "https://www.youtube.com/@comethiswaycreative",
+  email: "comethiswaycreative@gmail.com"
+};
+</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,6 +247,38 @@ a.navb{border:1.5px solid var(--line);background:var(--card);border-radius:14px;
 @keyframes pop{30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.burst.on{animation:none}.fill{transition:none}}
 @media (max-width:420px){.today{grid-template-columns:1fr;justify-items:start}.blob{width:80px;height:80px;font-size:44px}.story{font-size:19px}.nav{grid-template-columns:1fr 1fr}.nav .finish{grid-column:1/-1;grid-row:1}}
+.byline{margin:2px 0 0;font-size:16px;color:var(--muted)}
+.byline a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.byline a:hover{color:var(--leaf-deep)}
+.about{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.about .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf-deep);font-weight:700}
+.about p{margin:0}
+.about .who{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15}
+.about .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.about .links a{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;text-decoration:none}
+.about .links a:hover{border-color:var(--leaf-deep)}
+.tile .lock{position:absolute;top:8px;right:10px;font-size:14px;line-height:1}
+.tile.done.locked .lock{right:28px}
+.tag.lock{background:var(--line)}
+.date-field{position:relative;display:inline-flex;align-items:center;flex:1;min-width:12em;max-width:16em}
+.date-field input[type="text"]{width:100%;padding-right:44px}
+input.date-native{position:fixed !important;left:-9999px !important;top:0 !important;width:1px !important;height:1px !important;margin:0 !important;padding:0 !important;border:0 !important;opacity:0 !important;pointer-events:none !important}
+.date-btn{position:absolute;right:2px;top:50%;transform:translateY(-50%);z-index:1;border:0;background:transparent;color:var(--ink);width:36px;height:36px;padding:0;border-radius:8px;display:grid;place-items:center}
+.date-btn svg{display:block}
+.date-btn:hover{background:var(--line)}
+.date-field input[aria-invalid="true"]{border-color:#9b3d4a}
+.lock-ov{z-index:40}
+.lock-box{max-width:440px;gap:14px}
+.lock-box h2{font-size:28px}
+.lock-box p{margin:0;font-size:17px}
+.lock-box label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.lock-box input[type="text"]{font:inherit;font-weight:400;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.lock-msg{font-weight:700}
+.lock-msg.bad{color:#9b3d4a}
+.lock-actions{display:flex;flex-direction:column;gap:8px}
+.lock-actions .go,.lock-actions button,.lock-actions a{text-align:center;text-decoration:none;border-radius:14px;padding:12px 14px;font-weight:700;font-size:17px}
+.lock-actions .buy{background:var(--leaf-deep);color:var(--paper);border:0}
+.lock-actions .quiet{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:15px;padding:6px}
 </style>
 
 </head>
@@ -5600,6 +5644,18 @@ const HI={af:{hi:'Hallo! Ons is MD en CJ. Kom lees saam met ons!',ask:'CJ vra'},
   en:{hi:"Hi! We're MD and CJ. Come and read with us!",ask:'CJ asks'},
   zh:{hi:'嗨！我們是 MD 和 CJ，一起來讀吧！',ask:'CJ 問'},
   ja:{hi:'こんにちは！ぼくたちは MD と CJ。いっしょに読もう！',ask:'CJ のしつもん'}};
+const BRAND_STR={
+  af:{about:'Oor ons',byBefore:'Gemaak deur',byAfter:'',blurb:"Ons Bybeltyd is 'n Bybelprogram vir die huis en die klas.",shop:'Besoek die winkel',youtube:'YouTube',email:'E-pos'},
+  en:{about:'About us',byBefore:'Made by',byAfter:'',blurb:'Bible Time is a Bible programme for home and class.',shop:'Visit the shop',youtube:'YouTube',email:'Email'},
+  zh:{about:'關於我們',byBefore:'由',byAfter:'製作',blurb:'「我們的聖經時間」是給家庭和課堂用的聖經課程。',shop:'前往商店',youtube:'YouTube',email:'電郵'},
+  ja:{about:'このアプリについて',byBefore:'',byAfter:'が作りました',blurb:'「わたしたちの聖書タイム」は、おうちとクラスのための聖書の時間です。',shop:'ショップを見る',youtube:'YouTube',email:'メール'}
+};
+const LOCK_UI={
+  af:{badge:'Gesluit',title:'Maak al die stories oop',body:'Lesse 1–3 is gratis. Vir lesse 4–62 het jy ’n toegangskode nodig, of jy kan volle toegang kry.',label:'Toegangskode',ph:'Tik jou kode',open:'Maak oop',buy:'Kry volle toegang',close:'Maak toe',bad:'Daardie kode werk nie. Kyk dit weer na en probeer nog ’n keer.',ok:'Oopgesluit! Geniet al die stories 🎉'},
+  en:{badge:'Locked',title:'Unlock all the stories',body:'Lessons 1–3 are free. Lessons 4–62 need an access code, or you can get full access.',label:'Access code',ph:'Enter your code',open:'Unlock',buy:'Get full access',close:'Close',bad:"That code didn't work. Please check it and try again.",ok:'Unlocked! Enjoy all the stories 🎉'},
+  zh:{badge:'未解鎖',title:'解鎖全部故事',body:'第 1–3 課是免費的。第 4–62 課需要存取碼，也可以取得完整使用權。',label:'存取碼',ph:'輸入你的碼',open:'解鎖',buy:'取得完整使用權',close:'關閉',bad:'這個碼不對。請再檢查一次，然後再試。',ok:'已解鎖！好好享受全部故事 🎉'},
+  ja:{badge:'ロック中',title:'すべてのお話を開く',body:'レッスン1〜3は無料です。レッスン4〜62にはアクセスコードが必要です。フルアクセスを入手することもできます。',label:'アクセスコード',ph:'コードを入力',open:'開く',buy:'フルアクセスを入手',close:'閉じる',bad:'そのコードでは開けません。もう一度確認して、やり直してください。',ok:'開きました！すべてのお話を楽しんでね 🎉'}
+};
 const parseG=id=>document.getElementById(id).textContent.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>x.split('|'));
 const GUIDE={af:parseG('guide-af'),en:parseG('guide-en'),zh:parseG('guide-zh'),ja:parseG('guide-ja')};
 const CRAFT={af:parseG('craft-af'),en:parseG('craft-en'),zh:parseG('craft-zh'),ja:parseG('craft-ja')};
@@ -5609,6 +5665,35 @@ let lang='af';
 try{const s=localStorage.getItem('ons-bybeltyd-taal'); if(DATA[s]) lang=s}catch(e){}
 let LESSONS=DATA[lang], S=STR[lang];
 const TOTAL=AF.length;
+const LOCK_FREE=3; // lessons 1–3 are free; same rule as FREE in lock.js
+function lessonLocked(i){
+  try{ if(localStorage.getItem('cw_unlocked')==='yes') return false; }catch(e){}
+  return i>LOCK_FREE;
+}
+function lockBadge(id){
+  if(!lessonLocked(id)) return '';
+  const label=LOCK_UI[lang].badge;
+  return ` <i class="tag lock" title="${esc(label)}">🔒 ${esc(label)}</i>`;
+}
+function brandLinks(){
+  const t=BRAND_STR[lang];
+  const attr=s=>esc(s).replace(/"/g,'&quot;');
+  const items=[];
+  const shop=(BRAND.shop||'').trim(), yt=(BRAND.youtube||'').trim(), em=(BRAND.email||'').trim();
+  if(shop) items.push(`<a href="${attr(shop)}" target="_blank" rel="noopener noreferrer">${esc(t.shop)}</a>`);
+  if(yt) items.push(`<a href="${attr(yt)}" target="_blank" rel="noopener noreferrer">${esc(t.youtube)}</a>`);
+  if(em) items.push(`<a href="mailto:${attr(em)}">${esc(t.email)}</a>`);
+  return items.join('');
+}
+function byline(){
+  const t=BRAND_STR[lang];
+  const name=`<a href="${esc(BRAND.shop).replace(/"/g,'&quot;')}" target="_blank" rel="noopener noreferrer">${esc(BRAND.name)}</a>`;
+  return `<p class="byline">${t.byBefore?esc(t.byBefore)+' ':''}${name}${t.byAfter?' '+esc(t.byAfter):''}</p>`;
+}
+function siteFooter(){
+  const t=BRAND_STR[lang];
+  return `<footer class="about" id="oor-ons"><div class="kicker">${esc(t.about)}</div><div class="who">${esc(BRAND.name)}</div><p>${esc(t.blurb)}</p><div class="links">${brandLinks()}</div></footer>`;
+}
 const KEY='ons-bybeltyd-klaar';
 let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
@@ -5625,10 +5710,11 @@ function setLang(l){
 }
 
 function bar(back){
+  const klass=showingClass();
   return `<div class="bar">${back?`<a class="chip" href="${back.href}">← ${back.label}</a>`:'<span></span>'}
   <div class="right"><div class="lang" role="group" aria-label="Language">${
-    LANGS.map(([k,l])=>`<button data-lang="${k}" aria-pressed="${k===lang}" lang="${HTML_LANG[k]}">${l}</button>`).join('')
-  }</div>${modeSwitch()}${mode==='class'?'':`<span class="stars">⭐ <b>${done.size}</b> / ${TOTAL}</span>`}</div></div>`;
+    LANGS.map(([k,l])=>`<button type="button" data-lang="${k}" aria-pressed="${k===lang}" lang="${HTML_LANG[k]}">${l}</button>`).join('')
+  }</div>${modeSwitch()}${klass?'':`<span class="stars">⭐ <b>${done.size}</b> / ${TOTAL}</span>`}</div></div>`;
 }
 
 function home(){
@@ -5636,9 +5722,10 @@ function home(){
   const n=nextIdx(); const pct=Math.round(done.size/TOTAL*100);
   let today;
   if(n){const L=LESSONS[n-1];
+    const lk=lessonLocked(n)?` <span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:'';
     today=`<section class="today" aria-label="${S.todayAria}">
       <div class="blob" aria-hidden="true">${L.e}</div>
-      <div><div class="lbl">${S.today(n)}</div><h2>${esc(L.n)}</h2><div class="ref">${esc(L.r)}</div></div>
+      <div><div class="lbl">${S.today(n)}${lk}</div><h2>${esc(L.n)}</h2><div class="ref">${esc(L.r)}</div></div>
       <button class="go" data-go="${n}">${S.go}</button></section>`;
   } else {
     today=`<section class="today"><div class="blob" aria-hidden="true">🏆</div>
@@ -5646,20 +5733,21 @@ function home(){
       <button class="go" data-go="1">${S.again}</button></section>`;
   }
   app.innerHTML=`${bar()}
-  <header class="hello"><h1><span class="brush">${S.name}</span></h1><p>${S.tag}</p></header>
+  <header class="hello"><h1><span class="brush">${S.name}</span></h1><p>${S.tag}</p>${byline()}</header>
   <div class="hi"><img src="${IMG.pair}" alt="MD & CJ"><p>${HI[lang].hi}</p></div>
   ${mode?'':chooser()}
   ${today}
   <div class="progress"><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${done.size}"><div class="fill" style="width:${pct}%"></div></div>
   <small>${S.prog(done.size,TOTAL)}</small></div>
   ${listHTML(n)}
-  <div id="resetBox" class="confirm"><button class="reset" id="reset">${S.reset}</button></div>`;
+  <div id="resetBox" class="confirm"><button class="reset" id="reset">${S.reset}</button></div>
+  ${siteFooter()}`;
 }
 
 function listHTML(n){
   const sec=(t,label)=>`<section class="section"><h2>${label}</h2><div class="grid">${
-    LESSONS.map((L,i)=>L.t!==t?'':`<button class="tile${done.has(i+1)?' done':''}${n===i+1?' next':''}" data-go="${i+1}">
-      <span class="em" aria-hidden="true">${L.e}</span><span class="n">${S.tile(i+1)}</span><span class="t">${esc(L.n)}</span></button>`).join('')
+    LESSONS.map((L,i)=>L.t!==t?'':`<button type="button" class="tile${done.has(i+1)?' done':''}${n===i+1?' next':''}${lessonLocked(i+1)?' locked':''}" data-go="${i+1}">
+      <span class="em" aria-hidden="true">${L.e}</span><span class="n">${S.tile(i+1)}</span><span class="t">${esc(L.n)}</span>${lessonLocked(i+1)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</button>`).join('')
   }</div></section>`;
   return sec('O',S.OT)+sec('N',S.NT);
 }
@@ -5678,7 +5766,8 @@ function lesson(i){
     <button data-go="${i-1}" ${i<=1?'disabled':''}>${S.prev}</button>
     <button class="finish${isDone?' is-done':''}" id="finish">${isDone?S.finDone:S.fin}</button>
     <button data-go="${i+1}" ${i>=TOTAL?'disabled':''}>${S.next}</button>
-  </nav>`;
+  </nav>
+  ${siteFooter()}`;
 }
 
 // ================= CLASS / SUNDAY SCHOOL MODE =================
@@ -5687,7 +5776,7 @@ const CL={
 af:{modeHome:'By die huis',modeClass:'Klas',choose:'Wie gebruik die app vandag?',chooseHomeT:'By die huis',chooseHomeD:"'n Ouer en kind lees elke dag saam 'n storie en versamel sterre.",chooseClassT:'Klas of Sondagskool',chooseClassD:"'n Onderwyser bied elke week 'n les op 'n groot skerm aan, met 'n lesplan vir elke ouderdomsgroep.",
  yearPlan:'Jaarplan',yearIntro:"52 weke: een storie per week, vier kwartale, en 'n herhalingsweek aan die einde van elke kwartaal.",
  terms:['In die begin','Paasfees en vryheid','Dapper harte, wonderlike Jesus','Jesus het my lief en Kersfees'],term:n=>`Kwartaal ${n}`,week:n=>`Week ${n}`,review:'Herhaal en vier fees',
- bonus:'Ekstra lesse',bonusD:'Gebruik dié vir vakansieklubs, ekstra weke of kampe.',start:'Eerste Sondag van jou jaar',startHint:'Kies \'n datum om die datum van elke week te sien. Die Paas- en Kerslesse skuif dan vanself na die regte weke.',
+ bonus:'Ekstra lesse',bonusD:'Gebruik dié vir vakansieklubs, ekstra weke of kampe.',start:'Eerste Sondag van jou jaar',startHint:'Kies \'n datum om die datum van elke week te sien. Die Paas- en Kerslesse skuif dan vanself na die regte weke.',datePh:'dd/mm/jjjj',dateCal:'Kies \'n datum',dateBad:'Gebruik die vorm dd/mm/jjjj.',
  age:'Ouderdomsgroep',little:'3–5 jaar',big:'6–9 jaar',thisWeek:'Hierdie week',present:'Bied aan op die skerm',teacher:'Onderwysersblad',plan:'Lesplan',min:'min',
  planL:[[5,"Welkom en 'n liedjie"],[7,'Storie'],[5,'Kom ons beweeg'],[10,'Handwerk'],[3,'Gebed en totsiens']],
  planB:[[5,'Welkom en verlede week se uitdaging'],[8,'Storie'],[7,'Kom ons gesels'],[5,'Geheueversspeletjie'],[15,'Handwerk'],[5,'Uitdaging en gebed']],
@@ -5698,7 +5787,7 @@ af:{modeHome:'By die huis',modeClass:'Klas',choose:'Wie gebruik die app vandag?'
 en:{modeHome:'At home',modeClass:'Class',choose:'Who is using the app today?',chooseHomeT:'At home',chooseHomeD:'A parent and child read a story together each day and collect stars.',chooseClassT:'Class or Sunday school',chooseClassD:'A teacher presents a weekly lesson on a big screen, with a lesson plan for each age group.',
  yearPlan:'Year plan',yearIntro:'52 weeks: one story a week, four terms, and a review week at the end of each term.',
  terms:['In the beginning','Easter and freedom','Brave hearts, amazing Jesus','Jesus loves me, and Christmas'],term:n=>`Term ${n}`,week:n=>`Week ${n}`,review:'Review and celebrate',
- bonus:'Extra lessons',bonusD:'Use these for holiday clubs, extra weeks or camps.',start:'First Sunday of your year',startHint:'Pick a date to see the date of each week. The Easter and Christmas lessons then move to the right weeks by themselves.',
+ bonus:'Extra lessons',bonusD:'Use these for holiday clubs, extra weeks or camps.',start:'First Sunday of your year',startHint:'Pick a date to see the date of each week. The Easter and Christmas lessons then move to the right weeks by themselves.',datePh:'dd/mm/yyyy',dateCal:'Choose a date',dateBad:'Use the form dd/mm/yyyy.',
  age:'Age group',little:'3–5 years',big:'6–9 years',thisWeek:'This week',present:'Present on screen',teacher:"Teacher's page",plan:'Lesson plan',min:'min',
  planL:[[5,'Welcome and a song'],[7,'Story'],[5,"Let's move"],[10,'Craft'],[3,'Prayer and goodbye']],
  planB:[[5,"Welcome and last week's challenge"],[8,'Story'],[7,'Talk about it'],[5,'Memory verse game'],[15,'Craft'],[5,'Challenge and prayer']],
@@ -5709,7 +5798,7 @@ en:{modeHome:'At home',modeClass:'Class',choose:'Who is using the app today?',ch
 zh:{modeHome:'在家',modeClass:'課堂',choose:'今天誰在使用這個 App？',chooseHomeT:'在家',chooseHomeD:'爸媽和孩子每天一起讀一個故事，收集星星。',chooseClassT:'課堂或主日學',chooseClassD:'老師每週用大螢幕帶一堂課，每個年齡層都有教案。',
  yearPlan:'年度課程',yearIntro:'52 週：每週一個故事，分四季，每季最後一週是複習週。',
  terms:['起初','復活節與自由','勇敢的心，奇妙的耶穌','耶穌愛我與聖誕節'],term:n=>`第 ${n} 季`,week:n=>`第 ${n} 週`,review:'複習與慶祝',
- bonus:'額外課程',bonusD:'可用於假期活動、額外的週次或營會。',start:'課程開始的第一個主日',startHint:'選一個日期，就能看到每週的日期。復活節和聖誕節的課會自動移到正確的週次。',
+ bonus:'額外課程',bonusD:'可用於假期活動、額外的週次或營會。',start:'課程開始的第一個主日',startHint:'選一個日期，就能看到每週的日期。復活節和聖誕節的課會自動移到正確的週次。',datePh:'yyyy/mm/dd',dateCal:'選擇日期',dateBad:'請用 yyyy/mm/dd 的格式。',
  age:'年齡層',little:'3–5 歲',big:'6–9 歲',thisWeek:'本週',present:'在螢幕上播放',teacher:'老師頁面',plan:'教案',min:'分鐘',
  planL:[[5,'歡迎和唱歌'],[7,'故事'],[5,'一起動一動'],[10,'手工'],[3,'禱告和道別']],
  planB:[[5,'歡迎和上週的挑戰'],[8,'故事'],[7,'一起聊聊'],[5,'金句遊戲'],[15,'手工'],[5,'挑戰和禱告']],
@@ -5720,7 +5809,7 @@ zh:{modeHome:'在家',modeClass:'課堂',choose:'今天誰在使用這個 App？
 ja:{modeHome:'おうち',modeClass:'クラス',choose:'今日はだれが使いますか？',chooseHomeT:'おうちで',chooseHomeD:'親子で毎日ひとつお話を読んで、星をあつめます。',chooseClassT:'クラス・日曜学校',chooseClassD:'先生が毎週大きな画面でレッスンをします。年齢別のレッスンプランつき。',
  yearPlan:'年間カリキュラム',yearIntro:'52週：毎週ひとつのお話、4つの学期、各学期のさいごはふりかえりの週です。',
  terms:['はじめに','イースターと自由','勇気ある心と すばらしいイエスさま','イエスさまの愛とクリスマス'],term:n=>`第${n}学期`,week:n=>`第${n}週`,review:'ふりかえりとおいわい',
- bonus:'追加レッスン',bonusD:'休みのイベント、追加の週、キャンプなどにどうぞ。',start:'1年目の最初の日曜日',startHint:'日付を入れると、毎週の日付が見られます。イースターとクリスマスのお話は、自動で正しい週に移ります。',
+ bonus:'追加レッスン',bonusD:'休みのイベント、追加の週、キャンプなどにどうぞ。',start:'1年目の最初の日曜日',startHint:'日付を入れると、毎週の日付が見られます。イースターとクリスマスのお話は、自動で正しい週に移ります。',datePh:'yyyy/mm/dd',dateCal:'日付を選ぶ',dateBad:'yyyy/mm/dd の形で入れてね。',
  age:'年齢',little:'3〜5さい',big:'6〜9さい',thisWeek:'今週',present:'画面に映す',teacher:'先生用ページ',plan:'レッスンプラン',min:'分',
  planL:[[5,'あいさつと歌'],[7,'お話'],[5,'体を動かそう'],[10,'工作'],[3,'お祈りとさようなら']],
  planB:[[5,'あいさつと先週のチャレンジ'],[8,'お話'],[7,'話し合おう'],[5,'おぼえることばゲーム'],[15,'工作'],[5,'チャレンジとお祈り']],
@@ -5731,7 +5820,7 @@ ja:{modeHome:'おうち',modeClass:'クラス',choose:'今日はだれが使い�
 };
 const K=()=>CL[lang];
 const ls=(k,v)=>{try{if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v)}catch(e){return null}};
-let mode=ls('obt-mode'); // 'home' | 'class' | null
+let mode=ls('obt-mode'); // 'home' | 'class' | null — saved landing choice only. The header highlight follows the page on screen (showingClass), not this value.
 let level=ls('obt-level')||'little';
 let startDate=ls('obt-start')||'';
 
@@ -5768,6 +5857,27 @@ function yearPlan(){
   return weeks;
 }
 function fmtDate(t){try{return new Date(t).toLocaleDateString(HTML_LANG[lang],{day:'numeric',month:'short',timeZone:'UTC'})}catch(e){return ''}}
+function dateOrder(){return (lang==='zh'||lang==='ja')?'ymd':'dmy'}
+function isoToDisplay(iso){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');
+  if(!m) return '';
+  return dateOrder()==='ymd'?`${m[1]}/${m[2]}/${m[3]}`:`${m[3]}/${m[2]}/${m[1]}`;
+}
+function displayToIso(s){
+  const parts=String(s||'').trim().split(/[^0-9]+/).filter(Boolean);
+  if(parts.length!==3) return null;
+  const ymd=dateOrder()==='ymd';
+  const y=parts[ymd?0:2], mo=parts[1], d=parts[ymd?2:0];
+  if(!/^\d{4}$/.test(y)||!/^\d{1,2}$/.test(mo)||!/^\d{1,2}$/.test(d)) return null;
+  const yi=+y, mi=+mo, di=+d;
+  if(mi<1||mi>12||di<1||di>31) return null;
+  const iso=`${y}-${String(mi).padStart(2,'0')}-${String(di).padStart(2,'0')}`;
+  const t=parseDate(iso);
+  if(t===null) return null;
+  const dt=new Date(t);
+  if(dt.getUTCFullYear()!==yi||dt.getUTCMonth()+1!==mi||dt.getUTCDate()!==di) return null;
+  return iso;
+}
 function currentWeek(weeks){
   const s=parseDate(startDate);if(s===null) return weeks[0];
   const now=Date.now();const w=Math.floor((now-s)/(7*DAY));
@@ -5776,8 +5886,20 @@ function currentWeek(weeks){
 function weekOfStory(id){return yearPlan().find(x=>x.id===id)||null}
 
 // ---- screens ----
+// Highlight whichever section is actually on screen. #klas, #les-N and #herhaling-N are the class section, even when the saved obt-mode preference is still "home". A home story (#storie-N) stays "By die huis".
+function showingClass(){
+  const h=location.hash.slice(1);
+  let m;
+  if(h==='klas'||/^les-\d+$/.test(h)||/^herhaling-[1-4]$/.test(h)) return true;
+  if((m=/^storie-(\d+)$/.exec(h))){
+    const i=+m[1];
+    if(i>=1&&i<=TOTAL&&LESSONS[i-1]) return false;
+  }
+  return mode==='class';
+}
 function modeSwitch(){
-  return `<div class="lang mode" role="group" aria-label="Mode"><button data-mode="home" aria-pressed="${mode!=='class'}">🏠 ${K().modeHome}</button><button data-mode="class" aria-pressed="${mode==='class'}">🏫 ${K().modeClass}</button></div>`;
+  const klass=showingClass();
+  return `<div class="lang mode" role="group" aria-label="Mode"><button type="button" data-mode="home" aria-pressed="${!klass}">🏠 ${K().modeHome}</button><button type="button" data-mode="class" aria-pressed="${klass}">🏫 ${K().modeClass}</button></div>`;
 }
 function chooser(){
   return `<section class="chooser" aria-label="${K().choose}"><h2>${K().choose}</h2><div class="choose-row">
@@ -5788,18 +5910,18 @@ function weekRow(x){
   const k=K();
   if(x.review) return `<a class="wk rv" href="#herhaling-${x.term+1}"><span class="wn">${k.week(x.w+1)}</span><span class="em" aria-hidden="true">🎉</span><span class="wt">${k.review}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
   const L=LESSONS[x.id-1];
-  return `<a class="wk" href="#les-${x.id}"><span class="wn">${k.week(x.w+1)}</span><span class="em" aria-hidden="true">${L.e}</span><span class="wt">${esc(L.n)}${x.easter?` <i class="tag">${k.easter}</i>`:''}${x.xmas?` <i class="tag">${k.christmas}</i>`:''}${ART.has(x.id)?' <i class="tag t2">✂</i>':''}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
+  return `<a class="wk" href="#les-${x.id}"><span class="wn">${k.week(x.w+1)}</span><span class="em" aria-hidden="true">${L.e}</span><span class="wt">${esc(L.n)}${lockBadge(x.id)}${x.easter?` <i class="tag">${k.easter}</i>`:''}${x.xmas?` <i class="tag">${k.christmas}</i>`:''}${ART.has(x.id)?' <i class="tag t2">✂</i>':''}</span>${x.date!==null?`<span class="wd">${fmtDate(x.date)}</span>`:''}</a>`;
 }
 function classHome(){
   const k=K(),weeks=yearPlan(),cw=currentWeek(weeks);
   const cwL=cw.review?null:LESSONS[cw.id-1];
   const cwHref=cw.review?`#herhaling-${cw.term+1}`:`#les-${cw.id}`;
   app.innerHTML=`${bar()}
-  <header class="hello"><h1><span class="brush">${S.name}</span></h1><p>${k.yearIntro}</p></header>
+  <header class="hello"><h1><span class="brush">${S.name}</span></h1><p>${k.yearIntro}</p>${byline()}</header>
   <section class="settings">
     ${levelSwitch()}
-    <label class="date-lbl" for="startDate">${k.start}<input type="date" id="startDate" value="${esc(startDate)}"></label>
-    <p class="hint">${k.startHint}</p>
+    <div class="date-lbl"><label for="startDateText">${k.start}</label><span class="date-field"><input type="text" id="startDateText" inputmode="text" autocomplete="off" spellcheck="false" placeholder="${esc(k.datePh)}" value="${esc(isoToDisplay(startDate))}" aria-describedby="startHint"><button type="button" class="date-btn" id="startDateBtn" aria-label="${esc(k.dateCal)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input type="date" class="date-native" id="startDate" tabindex="-1" value="${esc(startDate)}" aria-hidden="true"></span></div>
+    <p class="hint" id="startHint">${k.startHint}</p>
   </section>
   <section class="today" aria-label="${k.thisWeek}">
     <div class="blob" aria-hidden="true">${cw.review?'🎉':cwL.e}</div>
@@ -5808,7 +5930,8 @@ function classHome(){
   </section>
   ${workbookSection()}
   ${[0,1,2,3].map(t=>`<section class="section term"><h2><small>${k.term(t+1)}</small>${k.terms[t]}</h2><div class="weeks">${weeks.filter(x=>x.term===t).map(weekRow).join('')}</div></section>`).join('')}
-  <section class="section term"><h2><small>${k.bonus}</small>${k.bonus}</h2><p class="hint">${k.bonusD}</p><div class="weeks">${BONUS.map(id=>`<a class="wk" href="#les-${id}"><span class="wn">+</span><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="wt">${esc(LESSONS[id-1].n)}</span></a>`).join('')}</div></section>`;
+  <section class="section term"><h2><small>${k.bonus}</small>${k.bonus}</h2><p class="hint">${k.bonusD}</p><div class="weeks">${BONUS.map(id=>`<a class="wk" href="#les-${id}"><span class="wn">+</span><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="wt">${esc(LESSONS[id-1].n)}${lockBadge(id)}</span></a>`).join('')}</div></section>
+  ${siteFooter()}`;
 }
 function reviewIds(t){return yearPlan().filter(x=>x.term===t-1&&!x.review).map(x=>x.id)}
 function reviewPage(t){
@@ -5819,7 +5942,8 @@ function reviewPage(t){
   ${levelSwitch()}
   <button class="go big-present" data-present="r${t}">▶ ${k.present}</button>
   <section class="tcard"><h2>${k.reviewDo}</h2><ol class="plan">${k.reviewActs.map(a=>`<li><span>${a}</span></li>`).join('')}</ol></section>
-  <section class="section"><div class="grid">${ids.map(id=>`<a class="tile" href="#les-${id}"><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="t">${esc(LESSONS[id-1].n)}</span></a>`).join('')}</div></section>`;
+  <section class="section"><div class="grid">${ids.map(id=>`<a class="tile${lessonLocked(id)?' locked':''}" href="#les-${id}"><span class="em" aria-hidden="true">${LESSONS[id-1].e}</span><span class="t">${esc(LESSONS[id-1].n)}</span>${lessonLocked(id)?`<span class="lock" title="${esc(LOCK_UI[lang].badge)}" aria-label="${esc(LOCK_UI[lang].badge)}">🔒</span>`:''}</a>`).join('')}</div></section>
+  ${siteFooter()}`;
 }
 
 // ---- presenter ----
@@ -5918,7 +6042,8 @@ function teacherPage(i){
     ${level==='c'?`<p class="vg">${k.verseGame}</p><h3>${k.challenge}</h3><p class="chal">${esc(Q[1])}</p>`:''}</section>
   <h2 class="tsub">${k.storyLbl}</h2>
   ${storyBody(i,level)}
-  <nav class="nav tnav">${prevW?`<a class="navb" href="${href(prevW)}">${S.prev}</a>`:'<span></span>'}<a class="navb" href="#klas">${k.yearBack}</a>${nextW?`<a class="navb" href="${href(nextW)}">${S.next}</a>`:'<span></span>'}</nav>`;
+  <nav class="nav tnav">${prevW?`<a class="navb" href="${href(prevW)}">${S.prev}</a>`:'<span></span>'}<a class="navb" href="#klas">${k.yearBack}</a>${nextW?`<a class="navb" href="${href(nextW)}">${S.next}</a>`:'<span></span>'}</nav>
+  ${siteFooter()}`;
 }
 function slidesFor(key){
   const k=K(),lv=LVL(),sl=[];
@@ -5983,9 +6108,10 @@ function present(key){
 }
 
 function route(keepScroll){
+  if(window.cwDismissLock) window.cwDismissLock();
   const h=location.hash.slice(1);let m;
-  if((m=h.match(/^storie-(\d+)$/))) lesson(+m[1]);
-  else if((m=h.match(/^les-(\d+)$/))) teacherPage(+m[1]);
+  if((m=h.match(/^storie-(\d+)$/))){ const i=+m[1]; if(i>=1&&i<=TOTAL) lesson(i); else home(); }
+  else if((m=h.match(/^les-(\d+)$/))){ const i=+m[1]; if(i>=1&&i<=TOTAL) teacherPage(i); else classHome(); }
   else if((m=h.match(/^herhaling-([1-4])$/))) reviewPage(+m[1]);
   else if(h==='klas') classHome();
   else home();
@@ -5993,6 +6119,11 @@ function route(keepScroll){
 }
 
 app.addEventListener('click',e=>{
+  if(e.target.closest('#startDateBtn')){
+    const el=document.getElementById('startDate');
+    if(el){try{ if(el.showPicker) el.showPicker(); else el.focus(); }catch(err){ el.focus(); }}
+    return;
+  }
   const lb=e.target.closest('[data-lang]');
   if(lb){setLang(lb.dataset.lang);return}
   const mb=e.target.closest('[data-mode]');
@@ -6011,7 +6142,7 @@ app.addEventListener('click',e=>{
     if(done.has(i)){done.delete(i);b.classList.remove('is-done');b.textContent=S.fin}
     else{done.add(i);b.classList.add('is-done');b.textContent=S.finDone;
       const s=document.getElementById('burst');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
-    save(); document.querySelector('.stars b').textContent=done.size; return;
+    save(); const sb=document.querySelector('.stars b'); if(sb) sb.textContent=done.size; return;
   }
   const wbb=e.target.closest('[data-wb]');
   if(wbb){makeWorkbook(+wbb.dataset.wb,wbb);return}
@@ -6726,7 +6857,20 @@ async function makeSheet(i,btn){
     await saveFile(makePdf(cvs),base+'.pdf');
   }finally{btn.disabled=false;btn.innerHTML=old}
 }
-app.addEventListener('change',e=>{if(e.target.id==='startDate'){startDate=e.target.value||'';ls('obt-start',startDate||null);route(true)}});
+function saveStart(iso){startDate=iso||'';ls('obt-start',startDate||null);route(true)}
+app.addEventListener('input',e=>{if(e.target.id==='startDateText') e.target.setCustomValidity('')});
+app.addEventListener('keydown',e=>{if(e.target.id==='startDateText'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+app.addEventListener('change',e=>{
+  if(e.target.id==='startDate'){saveStart(e.target.value||'');return}
+  if(e.target.id==='startDateText'){
+    const raw=e.target.value.trim();
+    if(!raw){saveStart('');return}
+    const iso=displayToIso(raw);
+    if(!iso){e.target.setCustomValidity(K().dateBad);e.target.reportValidity();e.target.setAttribute('aria-invalid','true');return}
+    e.target.removeAttribute('aria-invalid');
+    saveStart(iso);
+  }
+});
 window.addEventListener('hashchange',()=>route());
 document.documentElement.lang=HTML_LANG[lang];
 route();
