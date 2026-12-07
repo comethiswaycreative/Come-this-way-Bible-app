@@ -307,6 +307,10 @@ input.date-native{position:fixed !important;left:-9999px !important;top:0 !impor
 .lesson-cover{width:min(100%,520px);border-radius:22px;display:block;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
 .story-illu{width:100%;border-radius:22px;display:block;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
 .activity-illu{width:100%;border-radius:22px;display:block;margin:0 0 16px;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
+.watch{display:flex;flex-direction:column;gap:8px}
+.watch .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--leaf-deep);font-weight:700}
+.lesson-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line);background:var(--card)}
+.lesson-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sl-cover{width:min(86vw,820px);max-height:58vh;object-fit:contain;border-radius:28px;background:var(--card)}
 .sl-pic{display:flex;justify-content:center}
 @media (max-width:600px){.wk:has(.wk-cover){grid-template-columns:62px 48px 1fr}}
@@ -5643,6 +5647,10 @@ function parse(id,base){
 const AF=parse('data');
 const DATA={af:AF,en:parse('data-en',AF),zh:parse('data-zh',AF),ja:parse('data-ja',AF)};
 
+/* Optional pictures and videos, keyed by story number.
+   Pictures: cover, story, activity — {src, alt:{af,en,zh,ja}}.
+   Video: a YouTube id, or {id, title}. title is the iframe's accessible name.
+   Lessons without an entry stay as they are. */
 const LESSON_MEDIA={
   2:{
     cover:{src:'images/adam-en-eva-title.webp',alt:{
@@ -5659,7 +5667,8 @@ const LESSON_MEDIA={
       af:"Twee seuns in 'n tuin, gereed om saam te doen.",
       en:'Two boys in a garden, ready to join in.',
       zh:'兩個男孩在花園裡，準備一起做活動。',
-      ja:'庭にいる二人の男の子。いっしょにやってみよう。'}}
+      ja:'庭にいる二人の男の子。いっしょにやってみよう。'}},
+    video:{id:'iClESUQSZ6o', title:'Adam en Eva in die Tuin'}
   }
 };
 const WELCOME_IMG={src:'images/welcome-family.webp',alt:{
@@ -5673,6 +5682,14 @@ function mediaImg(item,cls,lazy){
   if(!item||!item.src) return '';
   const alt=esc(imgAlt(item)).replace(/"/g,'&quot;');
   return `<img class="${cls}" src="${item.src}" alt="${alt}"${lazy?' loading="lazy"':''}>`;
+}
+function lessonVideo(L){
+  const v=L&&L.image&&L.image.video;
+  if(!v) return '';
+  const id=String(typeof v==='string'?v:(v.id||''));
+  if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return '';
+  const title=esc((typeof v==='object'&&v.title)||L.n||'Adam en Eva in die Tuin').replace(/"/g,'&quot;');
+  return `<section class="watch" aria-label="${esc(S.watch)}"><span class="lbl">${esc(S.watch)}</span><div class="lesson-video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>`;
 }
 function lessonMark(L,where){
   const cover=L&&L.image&&L.image.cover;
@@ -5699,28 +5716,28 @@ const STR={
     today:n=>`Vandag · Storie ${n}`,todayAria:'Vandag se storie',go:'Kom ons lees!',congrats:'Baie geluk!',
     alldone:t=>`Jy het al ${t} stories klaar gelees!`,again:'Lees weer van voor af',prog:(d,t)=>`${d} van ${t} stories klaar`,
     OT:'Ou Testament',NT:'Nuwe Testament',tile:n=>`STORIE ${n}`,all:'Alle stories',num:(i,t,T)=>`Storie ${i} van ${t} · ${T}`,
-    from:r=>`Vertel uit ${r}.`,verse:'Geheuevers',doit:'Kom ons doen saam!',pray:'Kom ons bid',amen:'Amen.',
+    from:r=>`Vertel uit ${r}.`,watch:'Kyk die storie',verse:'Geheuevers',doit:'Kom ons doen saam!',pray:'Kom ons bid',amen:'Amen.',
     craft:'Kom ons maak iets!',need:'Jy het nodig',dl:'Laai die handwerkblad af',dlT:'Laai die handwerkpatroon af',tmpl:'Patroon',saveT:'Stoor die patroon',saveS:'Stoor die storieblad',legend:['Knip','Vou','Splitpen','Gom'],save:'Stoor',close:'Maak toe',hold:'Of hou die prent in om dit op jou foon of tablet te stoor.',draw:'Teken jou gunsteling deel van die storie',nm:'Naam',story:n=>`Storie ${n}`,
     prev:'← Vorige',fin:'Klaar! ⭐',finDone:'Klaar ✓',next:'Volgende →',reset:'Begin oor',resetQ:'Al die sterre uitvee?',yes:'Ja, begin oor',no:'Nee'},
   en:{name:'Our Bible Time',tag:'A Bible story every day, a verse to remember, something to do together and a prayer.',
     today:n=>`Today · Story ${n}`,todayAria:"Today's story",go:"Let's read!",congrats:'Well done!',
     alldone:t=>`You've read all ${t} stories!`,again:'Read again from the start',prog:(d,t)=>`${d} of ${t} stories done`,
     OT:'Old Testament',NT:'New Testament',tile:n=>`STORY ${n}`,all:'All stories',num:(i,t,T)=>`Story ${i} of ${t} · ${T}`,
-    from:r=>`Told from ${r}.`,verse:'Memory verse',doit:"Let's do it together!",pray:"Let's pray",amen:'Amen.',
+    from:r=>`Told from ${r}.`,watch:'Watch the story',verse:'Memory verse',doit:"Let's do it together!",pray:"Let's pray",amen:'Amen.',
     craft:"Let's make something!",need:'You will need',dl:'Download the craft sheet',dlT:'Download the craft template',tmpl:'Template',saveT:'Save the template',saveS:'Save the story sheet',legend:['Cut','Fold','Split pin','Glue'],save:'Save',close:'Close',hold:'Or press and hold the picture to save it on your phone or tablet.',draw:'Draw your favourite part of the story',nm:'Name',story:n=>`Story ${n}`,
     prev:'← Back',fin:'Done! ⭐',finDone:'Done ✓',next:'Next →',reset:'Start over',resetQ:'Clear all the stars?',yes:'Yes, start over',no:'No'},
   zh:{name:'我們的聖經時間',tag:'每天一個聖經故事、一節金句、一起動一動，還有一段禱告。',
     today:n=>`今天 · 第 ${n} 個故事`,todayAria:'今天的故事',go:'我們來讀吧！',congrats:'恭喜你！',
     alldone:t=>`你已經讀完全部 ${t} 個故事了！`,again:'從頭再讀一次',prog:(d,t)=>`已完成 ${d} / ${t} 個故事`,
     OT:'舊約',NT:'新約',tile:n=>`第 ${n} 個`,all:'所有故事',num:(i,t,T)=>`第 ${i} 個故事，共 ${t} 個 · ${T}`,
-    from:r=>`取自${r}。`,verse:'金句',doit:'一起來做！',pray:'一起來禱告',amen:'阿們。',
+    from:r=>`取自${r}。`,watch:'看故事',verse:'金句',doit:'一起來做！',pray:'一起來禱告',amen:'阿們。',
     craft:'一起來做手工！',need:'需要的材料',dl:'下載手工學習單',dlT:'下載手工模板',tmpl:'模板',saveT:'儲存模板',saveS:'儲存故事學習單',legend:['剪','摺','雙腳釘','膠水'],save:'儲存',close:'關閉',hold:'或長按圖片，存到手機或平板。',draw:'畫出你最喜歡的故事片段',nm:'姓名',story:n=>`第 ${n} 個故事`,
     prev:'← 上一個',fin:'完成！⭐',finDone:'完成 ✓',next:'下一個 →',reset:'重新開始',resetQ:'要清除所有星星嗎？',yes:'是，重新開始',no:'不要'},
   ja:{name:'わたしたちの聖書タイム',tag:'毎日ひとつの聖書のお話、おぼえることば、いっしょに体を動かして、お祈りをします。',
     today:n=>`今日 · ${n}番目のお話`,todayAria:'今日のお話',go:'読んでみよう！',congrats:'おめでとう！',
     alldone:t=>`${t}のお話をぜんぶ読みました！`,again:'もう一度はじめから',prog:(d,t)=>`${t}のうち ${d} のお話がおわりました`,
     OT:'旧約聖書',NT:'新約聖書',tile:n=>`お話 ${n}`,all:'お話いちらん',num:(i,t,T)=>`お話 ${i} / ${t} · ${T}`,
-    from:r=>`${r}より。`,verse:'おぼえることば',doit:'いっしょにやってみよう！',pray:'お祈りしよう',amen:'アーメン。',
+    from:r=>`${r}より。`,watch:'お話を見よう',verse:'おぼえることば',doit:'いっしょにやってみよう！',pray:'お祈りしよう',amen:'アーメン。',
     craft:'いっしょに作ろう！',need:'用意するもの',dl:'工作シートをダウンロード',dlT:'工作の型紙をダウンロード',tmpl:'型紙',saveT:'型紙を保存',saveS:'お話シートを保存',legend:['切る','おる','割りピン','のり'],save:'保存',close:'閉じる',hold:'または画像を長押しして、スマホやタブレットに保存できます。',draw:'お話のいちばん好きなところを描こう',nm:'なまえ',story:n=>`お話 ${n}`,
     prev:'← まえへ',fin:'できた！⭐',finDone:'できた ✓',next:'つぎへ →',reset:'はじめからやり直す',resetQ:'星をぜんぶ消しますか？',yes:'はい、やり直す',no:'いいえ'}
 };
@@ -6089,6 +6106,7 @@ function storyBody(i,lv){
   <div class="story">${SL.lines.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
   ${SL.more.length?`<div class="more"><b>${MORELBL[lang]}</b>${SL.more.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}
   ${(L.image&&L.image.story)?mediaImg(L.image.story,'story-illu',true):''}
+  ${lessonVideo(L)}
   <p class="source">${esc(S.from(L.r))}</p>
   <div class="guide cj"><img class="ava" src="${IMG.md}" alt="" data-who="cj"><div class="bubble"><b>${HI[lang].ask}</b>${esc(lv==='a'?(CLASSQ[lang][i-1]||['',''])[0]:G[1])}</div></div>
   <section class="verse" aria-label="${S.verse}"><span class="lbl">${S.verse}</span><q>${esc(L.v.text)}</q><cite>${esc(L.v.ref)}</cite></section>
